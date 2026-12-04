@@ -29,7 +29,7 @@ export function ProfessionalCard({ professional }: ProfessionalCardProps) {
         </p>
 
         <div className="mt-5 flex flex-1 gap-3 rounded-xl border border-border bg-surface-muted/50 p-4">
-          <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-crimson" aria-hidden />
+          <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-crimson-text" aria-hidden />
           <p className="text-sm leading-relaxed text-ink-muted">{professional.connectionTip}</p>
         </div>
 

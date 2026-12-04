@@ -101,7 +101,7 @@ export function Logo({
             wordmarkClassName,
           )}
         >
-          <span className={cn("font-extrabold", !reversed && "text-crimson")}>Cougar</span>
+          <span className={cn("font-extrabold", !reversed && "text-crimson-text")}>Cougar</span>
           <span className="font-normal">Jobs</span>
         </span>
       )}

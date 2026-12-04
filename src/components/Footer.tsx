@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/container";
 
 export function Footer() {
   return (
-    <footer className="mt-8 bg-crimson text-white">
+    <footer className="mt-8 bg-footer text-white">
       <Container className="flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-col gap-3">
           <Logo reversed size="md" />
