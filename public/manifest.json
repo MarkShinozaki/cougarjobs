@@ -1,9 +1,13 @@
 {
-  "name": "CougarJobs",
-  "short_name": "CougarJobs",
-  "description": "Northwest jobs and LinkedIn networking for WSU students",
+  "name": "Cougar Jobs",
+  "short_name": "Cougar Jobs",
+  "description": "Jobs and LinkedIn networking for WSU students and alumni",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fafafa",
-  "theme_color": "#981e32"
+  "background_color": "#F4F1F1",
+  "theme_color": "#981E32",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
 }

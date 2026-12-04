@@ -38,7 +38,7 @@ export default function Home() {
             </h1>
 
             <p className="mt-5 max-w-lg text-base leading-relaxed text-ink-muted sm:text-lg sm:leading-relaxed">
-              CougarJobs is the starting line for Pacific Northwest careers — sample jobs to explore
+              Cougar Jobs is the starting line for Pacific Northwest careers — sample jobs to explore
               and industry paths that open real LinkedIn searches.
             </p>
 
