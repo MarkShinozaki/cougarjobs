@@ -43,4 +43,8 @@ Next.js (App Router), TypeScript, Tailwind CSS v4, Lucide icons, Bun.
 - Design follows [BRANDING.md](BRANDING.md).
 - Found a vulnerability? See [SECURITY.md](SECURITY.md). Please don't open a public issue.
 
+## License
+
+[MIT](LICENSE) © 2026 Mark Shinozaki. The license covers this frontend only, not the private gateway or database services.
+
 **Go Cougs!**

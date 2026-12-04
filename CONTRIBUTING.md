@@ -37,3 +37,7 @@ Thanks for helping make CougarJobs better for Cougs.
 
 - The gateway (API) and database services are private and not in this repo. Backend changes, data access and integrations can't be accepted here.
 - Never commit secrets, API keys or `.env` files.
+
+## License
+
+By contributing, you agree that your contributions are licensed under the [MIT License](LICENSE).
