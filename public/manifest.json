@@ -1,7 +1,7 @@
 {
   "name": "CougarJobs",
   "short_name": "CougarJobs",
-  "description": "Job resources, certifications, and smart job matching for WSU students",
+  "description": "Job resources and swipe matching for WSU students",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#1a1a1a",

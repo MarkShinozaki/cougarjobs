@@ -1,4 +1,4 @@
-import type { Job, Certification, Resource } from "@/types";
+import type { Job, Resource } from "@/types";
 
 export const jobs: Job[] = [
   {
@@ -99,75 +99,6 @@ export const jobs: Job[] = [
   },
 ];
 
-export const certifications: Certification[] = [
-  {
-    id: "1",
-    name: "AWS Solutions Architect",
-    provider: "Amazon Web Services",
-    description: "Design distributed systems and deploy applications on AWS cloud infrastructure.",
-    duration: "3-6 months",
-    cost: "$300",
-    level: "Intermediate",
-    category: "Cloud Computing",
-    url: "https://aws.amazon.com/certification/",
-  },
-  {
-    id: "2",
-    name: "Google Data Analytics",
-    provider: "Google",
-    description: "Learn data analysis, visualization, and SQL to make data-driven decisions.",
-    duration: "6 months",
-    cost: "Free (Coursera)",
-    level: "Beginner",
-    category: "Data Analytics",
-    url: "https://grow.google/certificates/data-analytics/",
-  },
-  {
-    id: "3",
-    name: "PMP Certification",
-    provider: "PMI",
-    description: "Project Management Professional certification for leading and directing projects.",
-    duration: "3-6 months",
-    cost: "$555",
-    level: "Advanced",
-    category: "Project Management",
-    url: "https://www.pmi.org/certifications/project-management-pmp",
-  },
-  {
-    id: "4",
-    name: "CompTIA Security+",
-    provider: "CompTIA",
-    description: "Foundation-level cybersecurity certification for IT professionals.",
-    duration: "2-3 months",
-    cost: "$392",
-    level: "Beginner",
-    category: "Cybersecurity",
-    url: "https://www.comptia.org/certifications/security",
-  },
-  {
-    id: "5",
-    name: "Certified Scrum Master",
-    provider: "Scrum Alliance",
-    description: "Learn to facilitate Scrum teams and implement agile methodologies.",
-    duration: "2 days + exam",
-    cost: "$500-1000",
-    level: "Beginner",
-    category: "Agile",
-    url: "https://www.scrumalliance.org/get-certified/scrum-master-track/certified-scrummaster",
-  },
-  {
-    id: "6",
-    name: "Microsoft Azure Fundamentals",
-    provider: "Microsoft",
-    description: "Entry-level Azure cloud concepts and services certification.",
-    duration: "1-2 months",
-    cost: "$99",
-    level: "Beginner",
-    category: "Cloud Computing",
-    url: "https://learn.microsoft.com/en-us/certifications/azure-fundamentals/",
-  },
-];
-
 export const resources: Resource[] = [
   {
     id: "1",
@@ -217,6 +148,26 @@ export const resources: Resource[] = [
     url: "https://leetcode.com/",
     type: "Tool",
   },
+];
+
+export const classYears = [
+  "Freshman",
+  "Sophomore",
+  "Junior",
+  "Senior",
+  "Graduate",
+  "Alumni",
+];
+
+export const workLocations = [
+  "Pullman",
+  "Spokane",
+  "Tri-Cities",
+  "Vancouver",
+  "Everett",
+  "Seattle",
+  "Portland",
+  "Remote",
 ];
 
 export const professions = [

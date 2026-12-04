@@ -34,7 +34,7 @@ export function JobCard({ job, onSwipe, isTop, index }: JobCardProps) {
 
   return (
     <motion.div
-      className="absolute w-full cursor-grab active:cursor-grabbing touch-manipulation"
+      className={`absolute h-full w-full touch-manipulation ${isTop ? "cursor-grab active:cursor-grabbing" : "pointer-events-none"}`}
       style={{ 
         x, 
         y, 
@@ -58,7 +58,7 @@ export function JobCard({ job, onSwipe, isTop, index }: JobCardProps) {
       whileTap={{ scale: isTop ? 1.02 : 1 - index * 0.05 }}
       transition={{ type: "spring", stiffness: 300, damping: 25 }}
     >
-      <div className="relative bg-gradient-to-br from-cougar-dark to-cougar-dark/80 rounded-2xl md:rounded-3xl overflow-hidden border border-white/10 shadow-2xl h-full">
+      <div className="relative h-full overflow-y-auto bg-gradient-to-br from-[#241418] to-cougar-dark rounded-3xl border border-white/10 shadow-2xl">
         {/* Swipe Indicators */}
         <motion.div
           className="absolute top-4 md:top-8 right-4 md:right-8 px-4 md:px-6 py-1.5 md:py-2 bg-green-500 rounded-xl text-white font-bold text-lg md:text-2xl rotate-12 border-4 border-green-400 z-20"
@@ -116,7 +116,7 @@ export function JobCard({ job, onSwipe, isTop, index }: JobCardProps) {
             </span>
           </div>
 
-          <p className="text-cougar-cream/70 leading-relaxed text-sm md:text-base line-clamp-2 md:line-clamp-none">{job.description}</p>
+          <p className="text-cougar-cream/70 leading-relaxed text-sm line-clamp-3">{job.description}</p>
 
           <div className="flex flex-wrap gap-1.5 md:gap-2">
             {job.requirements.slice(0, 4).map((req, i) => (
@@ -133,18 +133,24 @@ export function JobCard({ job, onSwipe, isTop, index }: JobCardProps) {
         {/* Card Footer */}
         <div className="p-4 md:p-8 pt-2 md:pt-4 flex items-center justify-center gap-3 md:gap-4">
           <button
+            type="button"
+            aria-label="Pass"
             onClick={() => onSwipe("left")}
             className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-red-500/10 border-2 border-red-500/30 flex items-center justify-center hover:bg-red-500/20 active:bg-red-500/30 transition-colors touch-manipulation"
           >
             <X className="w-6 h-6 md:w-8 md:h-8 text-red-500" />
           </button>
           <button
+            type="button"
+            aria-label="Super like"
             onClick={() => onSwipe("up")}
             className="w-10 h-10 md:w-14 md:h-14 rounded-full bg-cougar-gold/10 border-2 border-cougar-gold/30 flex items-center justify-center hover:bg-cougar-gold/20 active:bg-cougar-gold/30 transition-colors touch-manipulation"
           >
             <Star className="w-5 h-5 md:w-6 md:h-6 text-cougar-gold" />
           </button>
           <button
+            type="button"
+            aria-label="Like"
             onClick={() => onSwipe("right")}
             className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-green-500/10 border-2 border-green-500/30 flex items-center justify-center hover:bg-green-500/20 active:bg-green-500/30 transition-colors touch-manipulation"
           >

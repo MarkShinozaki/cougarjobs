@@ -1,144 +1,142 @@
 "use client";
 
-import Link from "next/link";
-import { motion } from "framer-motion";
-import { Briefcase, Award, Sparkles, ArrowRight, GraduationCap } from "lucide-react";
-import { Navbar } from "@/components/Navbar";
+import { useEffect, useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import { Check, PawPrint } from "lucide-react";
+import { LoadingScreen } from "@/components/LoadingScreen";
+import { useSession } from "@/lib/session";
 
-const features = [
-  {
-    icon: Briefcase,
-    title: "Job Resources",
-    description: "Curated resources for your profession",
-    href: "/resources",
-    color: "from-cougar-crimson to-rose-600",
-  },
-  {
-    icon: Award,
-    title: "Certifications",
-    description: "Essential certifications to boost your career",
-    href: "/certifications",
-    color: "from-cougar-gold to-amber-500",
-  },
-  {
-    icon: Sparkles,
-    title: "Job Swipe",
-    description: "Swipe on jobs like Tinder",
-    href: "/swipe",
-    color: "from-violet-600 to-purple-500",
-  },
-  {
-    icon: GraduationCap,
-    title: "Auto Apply",
-    description: "AI-powered automatic job applications",
-    href: "/auto-apply",
-    color: "from-emerald-500 to-teal-500",
-  },
+const points = [
+  "Guides from WSU Career Services and the tools students actually use",
+  "A swipe deck of roles from Washington employers",
+  "A short setup so the board matches your year and interests",
 ];
 
-const container = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.3,
-    },
-  },
-};
+export default function SignedOutPage() {
+  const router = useRouter();
+  const { status, session, signIn } = useSession();
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [error, setError] = useState("");
 
-const item = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0 },
-};
+  useEffect(() => {
+    if (status !== "ready" || !session.signedIn) return;
+    router.replace(session.onboarded ? "/home" : "/onboarding");
+  }, [status, session.signedIn, session.onboarded, router]);
 
-export default function Home() {
+  if (status !== "ready") {
+    return <LoadingScreen />;
+  }
+
+  if (session.signedIn) {
+    return <LoadingScreen message={session.onboarded ? "Opening your board" : "Setting up your board"} />;
+  }
+
+  function submit(event: FormEvent) {
+    event.preventDefault();
+    const nextName = name.trim();
+    const nextEmail = email.trim();
+    if (nextName.length < 2) {
+      setError("Enter your name.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(nextEmail)) {
+      setError("Enter a valid email.");
+      return;
+    }
+    setError("");
+    signIn(nextName, nextEmail);
+  }
+
   return (
-    <main className="min-h-screen relative overflow-hidden pb-24 md:pb-32">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-cougar-crimson/20 via-cougar-dark to-cougar-dark" />
-      <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0zNiAxOGMtOS45NCAwLTE4IDguMDYtMTggMThzOC4wNiAxOCAxOCAxOCAxOC04LjA2IDE4LTE4LTguMDYtMTgtMTgtMTh6bTAgMmMtOC44NCAwLTE2IDcuMTYtMTYgMTZzNy4xNiAxNiAxNiAxNiAxNi03LjE2IDE2LTE2LTcuMTYtMTYtMTYtMTZ6IiBzdHJva2U9IiM5ODFlMzIiIHN0cm9rZS1vcGFjaXR5PSIuMDUiLz48L2c+PC9zdmc+')] opacity-30" />
+    <div className="min-h-dvh lg:grid lg:grid-cols-[1.15fr_0.85fr]">
+      <section className="relative overflow-hidden bg-gradient-to-b from-cougar-crimson to-[#6d1524] px-6 pb-16 pt-14 text-white lg:flex lg:flex-col lg:bg-cougar-crimson lg:px-16 lg:py-12">
+        <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/10" />
+        <div className="pointer-events-none absolute bottom-10 left-10 hidden h-40 w-40 rounded-full bg-cougar-gold/20 lg:block" />
 
-      <div className="relative z-10 container mx-auto px-6 py-16">
-        {/* Hero Section */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-20"
-        >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-6">
-            <span className="w-2 h-2 bg-cougar-crimson rounded-full animate-pulse" />
-            <span className="text-sm text-cougar-cream/80">For WSU Cougars</span>
-          </div>
-
-          <h1 className="font-display text-5xl sm:text-6xl md:text-8xl font-bold mb-4 md:mb-6 tracking-tight">
-            <span className="text-gradient">Cougar</span>
-            <span className="text-cougar-cream">Jobs</span>
+        <div className="relative lg:hidden">
+          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15">
+            <PawPrint className="h-7 w-7" />
+          </span>
+          <p className="mt-8 text-sm uppercase tracking-[0.18em] text-white/75">Washington State University</p>
+          <h1 className="mt-3 max-w-xs font-display text-5xl font-bold leading-[0.95]">
+            Find work that fits a Coug.
           </h1>
+        </div>
 
-          <p className="text-base sm:text-lg md:text-xl text-cougar-cream/60 max-w-2xl mx-auto mb-6 md:mb-8 font-body px-4">
-            Your AI-powered career companion. Find jobs, get certified, and land your dream position with smart automation.
+        <div className="relative hidden flex-1 flex-col lg:flex">
+          <div className="flex items-center gap-3">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15">
+              <PawPrint className="h-6 w-6" />
+            </span>
+            <span className="font-display text-2xl font-semibold">CougarJobs</span>
+          </div>
+          <div className="my-auto max-w-xl py-16">
+            <p className="text-sm uppercase tracking-[0.2em] text-white/70">For WSU students</p>
+            <h1 className="mt-4 font-display text-7xl font-bold leading-[0.9]">
+              The campus job board, without the clutter.
+            </h1>
+            <ul className="mt-12 space-y-5">
+              {points.map((point) => (
+                <li key={point} className="flex items-start gap-3 text-lg text-white/90">
+                  <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-cougar-gold text-cougar-dark">
+                    <Check className="h-3.5 w-3.5" />
+                  </span>
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p className="text-sm text-white/70">Go Cougs.</p>
+        </div>
+      </section>
+
+      <section className="relative z-10 -mt-8 flex-1 rounded-t-[28px] bg-cougar-dark px-6 py-8 lg:mt-0 lg:flex lg:items-center lg:rounded-none lg:px-16">
+        <div className="w-full lg:mx-auto lg:max-w-md">
+          <h2 className="font-display text-3xl font-bold lg:text-4xl">Sign in</h2>
+          <p className="mt-2 text-sm text-cougar-cream/55 lg:hidden">
+            Your name and email stay in this browser. Next you’ll pick a year and the work you want.
+          </p>
+          <p className="mt-3 hidden text-base text-cougar-cream/55 lg:block">
+            This demo keeps your name and email on this device. There is no password. After this, a short setup builds your board.
           </p>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.4 }}
-          >
-            <Link
-              href="/swipe"
-              className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-cougar-crimson to-cougar-crimson/80 rounded-full text-lg font-semibold hover:shadow-lg hover:shadow-cougar-crimson/25 transition-all duration-300 group"
+          <form onSubmit={submit} noValidate className="mt-7 space-y-4">
+            <label className="block">
+              <span className="mb-2 block text-sm text-cougar-cream/70">Name</span>
+              <input
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                autoComplete="name"
+                placeholder="Alex Morgan"
+                className="w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3.5 outline-none focus:border-cougar-gold"
+              />
+            </label>
+            <label className="block">
+              <span className="mb-2 block text-sm text-cougar-cream/70">Email</span>
+              <input
+                type="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                autoComplete="email"
+                placeholder="you@wsu.edu"
+                className="w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3.5 outline-none focus:border-cougar-gold"
+              />
+            </label>
+            {error ? (
+              <p role="alert" className="text-sm text-red-300">
+                {error}
+              </p>
+            ) : null}
+            <button
+              type="submit"
+              className="w-full rounded-2xl bg-cougar-crimson py-3.5 font-semibold text-white hover:bg-cougar-crimson/90 lg:mt-2"
             >
-              Start Swiping
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </motion.div>
-        </motion.div>
-
-        {/* Feature Cards */}
-        <motion.div
-          variants={container}
-          initial="hidden"
-          animate="show"
-          className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6 max-w-6xl mx-auto"
-        >
-          {features.map((feature) => (
-            <motion.div key={feature.title} variants={item}>
-              <Link href={feature.href} className="block h-full">
-                <div className="h-full p-4 md:p-6 rounded-2xl glass card-hover group cursor-pointer">
-                  <div className={`w-10 h-10 md:w-14 md:h-14 rounded-xl bg-gradient-to-br ${feature.color} flex items-center justify-center mb-3 md:mb-4 group-hover:scale-110 transition-transform`}>
-                    <feature.icon className="w-5 h-5 md:w-7 md:h-7 text-white" />
-                  </div>
-                  <h3 className="font-display text-base md:text-xl font-semibold mb-1 md:mb-2">{feature.title}</h3>
-                  <p className="text-cougar-cream/50 text-xs md:text-sm hidden sm:block">{feature.description}</p>
-                </div>
-              </Link>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        {/* Stats Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8 }}
-          className="mt-12 md:mt-24 grid grid-cols-3 gap-4 md:gap-8 max-w-3xl mx-auto text-center"
-        >
-          {[
-            { value: "10K+", label: "Jobs Listed" },
-            { value: "500+", label: "Certifications" },
-            { value: "95%", label: "Success Rate" },
-          ].map((stat) => (
-            <div key={stat.label}>
-              <div className="font-display text-2xl md:text-4xl font-bold text-gradient">{stat.value}</div>
-              <div className="text-cougar-cream/40 text-xs md:text-sm mt-1">{stat.label}</div>
-            </div>
-          ))}
-        </motion.div>
-      </div>
-
-      <Navbar />
-    </main>
+              Continue
+            </button>
+          </form>
+        </div>
+      </section>
+    </div>
   );
 }

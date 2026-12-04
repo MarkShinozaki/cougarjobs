@@ -15,8 +15,6 @@
 
 * {
   box-sizing: border-box;
-  padding: 0;
-  margin: 0;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -83,4 +81,35 @@ body {
 .card-hover:hover {
   transform: translateY(-4px);
   box-shadow: 0 20px 40px rgba(152, 30, 50, 0.15);
+}
+
+@keyframes cougar-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cougar-slide {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(240%);
+  }
+}
+
+.loader-spin {
+  animation: cougar-spin 1.4s linear infinite;
+}
+
+.loader-bar {
+  animation: cougar-slide 1.15s ease-in-out infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
 }

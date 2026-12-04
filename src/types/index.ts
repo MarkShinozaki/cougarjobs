@@ -12,18 +12,6 @@ export interface Job {
   remote: boolean;
 }
 
-export interface Certification {
-  id: string;
-  name: string;
-  provider: string;
-  description: string;
-  duration: string;
-  cost: string;
-  level: "Beginner" | "Intermediate" | "Advanced";
-  category: string;
-  url: string;
-}
-
 export interface Resource {
   id: string;
   title: string;

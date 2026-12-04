@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { SessionProvider } from "@/lib/session";
 
 export const metadata: Metadata = {
   title: "CougarJobs | WSU Career Resources",
-  description: "Job resources, certifications, and smart job matching for Washington State University students",
+  description: "Job resources and swipe matching for Washington State University students",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
@@ -32,9 +33,11 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full">
       <body className="antialiased min-h-full h-full overflow-x-hidden">
-        <div className="min-h-full flex flex-col safe-area-inset">
-          {children}
-        </div>
+        <SessionProvider>
+          <div className="min-h-full flex flex-col safe-area-inset">
+            {children}
+          </div>
+        </SessionProvider>
       </body>
     </html>
   );
