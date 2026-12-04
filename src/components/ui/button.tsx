@@ -3,11 +3,11 @@ import { forwardRef, type ButtonHTMLAttributes, type AnchorHTMLAttributes } from
 import { cn } from "@/lib/cn";
 
 const base =
-  "inline-flex items-center justify-center gap-2 font-medium transition-[color,background,box-shadow,transform,border-color] duration-200 ease-out select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson/40 focus-visible:ring-offset-2 focus-visible:ring-offset-page disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]";
+  "inline-flex items-center justify-center gap-2 font-medium transition-[color,background,box-shadow,transform,border-color] duration-200 ease-out select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/50 focus-visible:ring-offset-2 focus-visible:ring-offset-page disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]";
 
 const variants = {
   primary:
-    "bg-crimson text-white shadow-button hover:bg-crimson-hover hover:shadow-button-hover border border-crimson-dark/20",
+    "bg-crimson text-white shadow-button hover:bg-crimson-hover hover:shadow-button-hover border border-crimson-dark/30",
   secondary:
     "bg-surface text-ink border border-border-strong shadow-xs hover:bg-surface-muted hover:border-border hover:shadow-sm",
   ghost: "text-ink-muted hover:text-ink hover:bg-surface-muted/80",

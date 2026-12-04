@@ -19,16 +19,16 @@ export function JobListCard({ job }: JobListCardProps) {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="grid w-full grid-cols-1 gap-4 p-5 text-left transition-colors hover:bg-surface-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-crimson/25 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:p-6"
+        className="grid w-full grid-cols-1 gap-4 p-5 text-left transition-colors hover:bg-surface-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus/40 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:p-6"
         aria-expanded={open}
       >
         <div className="flex min-w-0 gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] bg-crimson-muted text-crimson">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] bg-crimson-muted text-crimson-text">
             <Building2 className="h-5 w-5" aria-hidden />
           </div>
           <div className="min-w-0 flex-1">
             <h3 className="font-display text-lg font-bold tracking-[-0.02em] text-ink">{job.title}</h3>
-            <p className="mt-0.5 text-sm font-semibold text-crimson">{job.company}</p>
+            <p className="mt-0.5 text-sm font-semibold text-crimson-text">{job.company}</p>
             <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-ink-muted">
               <span className="inline-flex items-center gap-1">
                 <MapPin className="h-3.5 w-3.5 shrink-0 text-ink-faint" aria-hidden />

@@ -12,7 +12,7 @@ export function Callout({ className, ...props }: HTMLAttributes<HTMLDivElement>)
       )}
       {...props}
     >
-      <Info className="mt-0.5 h-4 w-4 shrink-0 text-crimson" aria-hidden />
+      <Info className="mt-0.5 h-4 w-4 shrink-0 text-crimson-text" aria-hidden />
       <p>
         <strong className="font-semibold text-ink">Sample data only</strong> — explore without an
         account. Listings and LinkedIn links are for demonstration, not live hiring or verified

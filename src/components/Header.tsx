@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Briefcase, Users } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { Logo } from "@/components/Logo";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { Container } from "@/components/ui/container";
 
 const links = [
@@ -21,36 +22,40 @@ export function Header() {
         <Link
           href="/"
           aria-label="Cougar Jobs home"
-          className="flex min-w-0 shrink items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson/40 focus-visible:ring-offset-2 focus-visible:ring-offset-page"
+          className="flex min-w-0 shrink items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/50 focus-visible:ring-offset-2 focus-visible:ring-offset-page"
         >
           <Logo size="md" wordmarkClassName="max-[359px]:hidden" />
         </Link>
 
-        <nav
-          className="flex shrink-0 items-center rounded-full border border-border bg-surface-muted/90 p-1 shadow-xs"
-          aria-label="Main"
-        >
-          {links.map(({ href, label, icon: Icon }) => {
-            const active = pathname === href || pathname.startsWith(`${href}/`);
-            return (
-              <Link
-                key={href}
-                href={href}
-                title={label}
-                className={cn(
-                  "inline-flex h-9 min-w-9 items-center justify-center gap-2 rounded-full px-3 text-sm font-medium transition-all duration-200 sm:px-4",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson/40 focus-visible:ring-offset-2 focus-visible:ring-offset-page",
-                  active
-                    ? "bg-crimson text-white shadow-button"
-                    : "text-ink-muted hover:text-ink",
-                )}
-              >
-                <Icon className="h-4 w-4 shrink-0 opacity-90" aria-hidden />
-                <span className="hidden min-[420px]:inline">{label}</span>
-              </Link>
-            );
-          })}
-        </nav>
+        <div className="flex shrink-0 items-center gap-2">
+          <nav
+            className="flex shrink-0 items-center rounded-full border border-border bg-surface-muted/90 p-1 shadow-xs"
+            aria-label="Main"
+          >
+            {links.map(({ href, label, icon: Icon }) => {
+              const active = pathname === href || pathname.startsWith(`${href}/`);
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  title={label}
+                  className={cn(
+                    "inline-flex h-9 min-w-9 items-center justify-center gap-2 rounded-full px-3 text-sm font-medium transition-all duration-200 sm:px-4",
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/50 focus-visible:ring-offset-2 focus-visible:ring-offset-page",
+                    active
+                      ? "bg-crimson text-white shadow-button"
+                      : "text-ink-muted hover:text-ink",
+                  )}
+                >
+                  <Icon className="h-4 w-4 shrink-0 opacity-90" aria-hidden />
+                  <span className="hidden min-[420px]:inline">{label}</span>
+                </Link>
+              );
+            })}
+          </nav>
+
+          <ThemeToggle />
+        </div>
       </Container>
     </header>
   );

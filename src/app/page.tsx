@@ -34,7 +34,7 @@ export default function Home() {
 
             <h1 className="font-display text-balance text-[2.35rem] font-extrabold leading-[1.05] tracking-[-0.04em] text-ink sm:text-5xl lg:text-[3.25rem]">
               Land the role.
-              <span className="block text-crimson">Grow the network.</span>
+              <span className="block text-crimson-text">Grow the network.</span>
             </h1>
 
             <p className="mt-5 max-w-lg text-base leading-relaxed text-ink-muted sm:text-lg sm:leading-relaxed">
@@ -78,12 +78,12 @@ export default function Home() {
             {paths.map(({ href, title, description, icon: Icon }) => (
               <Link key={href} href={href} className="group block h-full">
                 <CardInteractive className="flex h-full flex-col p-6 sm:p-7">
-                  <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-[10px] bg-crimson-muted text-crimson transition-colors group-hover:bg-crimson group-hover:text-white">
+                  <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-[10px] bg-crimson-muted text-crimson-text transition-colors group-hover:bg-crimson group-hover:text-white">
                     <Icon className="h-5 w-5" aria-hidden />
                   </div>
                   <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-ink">{title}</h3>
                   <p className="mt-2 flex-1 text-[15px] leading-relaxed text-ink-muted">{description}</p>
-                  <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-crimson">
+                  <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-crimson-text">
                     Continue
                     <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
                   </span>

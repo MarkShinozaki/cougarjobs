@@ -17,7 +17,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           "h-11 w-full rounded-[10px] border border-border-strong bg-surface px-4 text-sm text-ink shadow-xs",
           "placeholder:text-ink-faint transition-[border-color,box-shadow] duration-200",
           "hover:border-border hover:shadow-sm",
-          "focus-visible:outline-none focus-visible:border-crimson/40 focus-visible:ring-2 focus-visible:ring-crimson/15",
+          "focus-visible:outline-none focus-visible:border-focus/60 focus-visible:ring-2 focus-visible:ring-focus/20",
           inputClassName,
         )}
         {...props}

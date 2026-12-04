@@ -39,16 +39,16 @@ export function HeroPreview() {
               key={row.title}
               className={`flex gap-3 px-5 py-4 ${i === 0 ? "bg-surface" : "bg-surface-muted/30"}`}
             >
-              <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-crimson-muted text-xs font-bold text-crimson">
+              <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-crimson-muted text-xs font-bold text-crimson-text">
                 {row.company.charAt(0)}
               </div>
               <div className="min-w-0 flex-1">
                 <p className="truncate font-display text-sm font-bold text-ink">{row.title}</p>
-                <p className="text-sm text-crimson">{row.company}</p>
+                <p className="text-sm text-crimson-text">{row.company}</p>
                 <p className="mt-1 flex items-center gap-1 text-xs text-ink-faint">
                   <MapPin className="h-3 w-3" />
                   {row.meta}
-                  {row.remote && <Wifi className="ml-1 h-3 w-3 text-emerald-600" />}
+                  {row.remote && <Wifi className="ml-1 h-3 w-3 text-remote" />}
                 </p>
               </div>
             </div>
