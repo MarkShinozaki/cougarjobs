@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Briefcase, Users } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { Logo } from "@/components/Logo";
 import { Container } from "@/components/ui/container";
 
 const links = [
@@ -19,14 +20,10 @@ export function Header() {
       <Container className="flex h-14 min-h-14 items-center justify-between gap-4 sm:h-[60px]">
         <Link
           href="/"
-          className="group flex min-w-0 shrink items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson/40 focus-visible:ring-offset-2 focus-visible:ring-offset-page sm:gap-2.5"
+          aria-label="Cougar Jobs home"
+          className="flex min-w-0 shrink items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson/40 focus-visible:ring-offset-2 focus-visible:ring-offset-page"
         >
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-crimson text-sm font-bold text-white shadow-button">
-            C
-          </span>
-          <span className="truncate font-display text-base font-bold tracking-[-0.02em] text-ink sm:text-lg">
-            Cougar<span className="text-crimson">Jobs</span>
-          </span>
+          <Logo size="md" wordmarkClassName="max-[359px]:hidden" />
         </Link>
 
         <nav
@@ -44,11 +41,11 @@ export function Header() {
                   "inline-flex h-9 min-w-9 items-center justify-center gap-2 rounded-full px-3 text-sm font-medium transition-all duration-200 sm:px-4",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson/40 focus-visible:ring-offset-2 focus-visible:ring-offset-page",
                   active
-                    ? "bg-surface text-ink shadow-sm"
+                    ? "bg-crimson text-white shadow-button"
                     : "text-ink-muted hover:text-ink",
                 )}
               >
-                <Icon className="h-4 w-4 shrink-0 opacity-80" aria-hidden />
+                <Icon className="h-4 w-4 shrink-0 opacity-90" aria-hidden />
                 <span className="hidden min-[420px]:inline">{label}</span>
               </Link>
             );

@@ -1,32 +1,33 @@
-@import url("https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&f[]=cabinet-grotesk@500,700,800&display=swap");
-
 @import "tailwindcss";
 
 @theme {
+  /* Brand */
   --color-crimson: #981e32;
   --color-crimson-hover: #861a2c;
   --color-crimson-dark: #6d1524;
-  --color-crimson-muted: #fce8ec;
+  --color-crimson-muted: #f9e9ec;
 
-  --color-page: #f4f3f0;
+  /* Surfaces */
+  --color-page: #f4f1f1;
   --color-surface: #ffffff;
-  --color-surface-muted: #f9f8f6;
-  --color-border: #e7e5e0;
-  --color-border-strong: #d6d3cc;
+  --color-surface-muted: #faf8f8;
+  --color-border: #e6e1e1;
+  --color-border-strong: #d3cccc;
 
-  --color-ink: #0c0a09;
-  --color-ink-muted: #57534e;
-  --color-ink-faint: #a8a29e;
+  /* Text */
+  --color-ink: #3b4247;
+  --color-ink-muted: #5e6a71;
+  --color-ink-faint: #7b868c;
 
-  --font-family-display: "Cabinet Grotesk", system-ui, sans-serif;
-  --font-family-body: "Satoshi", system-ui, sans-serif;
+  --font-family-display: var(--font-jakarta), system-ui, sans-serif;
+  --font-family-body: var(--font-jakarta), system-ui, sans-serif;
 
-  --shadow-xs: 0 1px 2px rgb(12 10 9 / 0.04);
-  --shadow-sm: 0 1px 3px rgb(12 10 9 / 0.06), 0 1px 2px rgb(12 10 9 / 0.04);
-  --shadow-card: 0 0 0 1px rgb(12 10 9 / 0.03), 0 2px 4px rgb(12 10 9 / 0.02),
-    0 12px 32px rgb(12 10 9 / 0.06);
-  --shadow-card-hover: 0 0 0 1px rgb(12 10 9 / 0.04), 0 4px 8px rgb(12 10 9 / 0.04),
-    0 20px 48px rgb(12 10 9 / 0.08);
+  --shadow-xs: 0 1px 2px rgb(59 66 71 / 0.05);
+  --shadow-sm: 0 1px 3px rgb(59 66 71 / 0.07), 0 1px 2px rgb(59 66 71 / 0.05);
+  --shadow-card: 0 0 0 1px rgb(59 66 71 / 0.03), 0 2px 4px rgb(59 66 71 / 0.03),
+    0 12px 32px rgb(59 66 71 / 0.07);
+  --shadow-card-hover: 0 0 0 1px rgb(59 66 71 / 0.04), 0 4px 8px rgb(59 66 71 / 0.05),
+    0 20px 48px rgb(59 66 71 / 0.09);
   --shadow-button: 0 1px 2px rgb(109 21 36 / 0.2), 0 0 0 1px rgb(109 21 36 / 0.08),
     inset 0 1px 0 rgb(255 255 255 / 0.12);
   --shadow-button-hover: 0 4px 12px rgb(152 30 50 / 0.28), 0 0 0 1px rgb(109 21 36 / 0.12),
@@ -62,6 +63,14 @@
     -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
   }
+
+  ::selection {
+    background: rgb(152 30 50 / 0.18);
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
 }
 
 @layer components {
@@ -83,41 +92,41 @@
       --spacing-gutter: 2.5rem;
     }
   }
-}
 
-.font-display {
-  font-family: var(--font-family-display);
-}
+  .font-display {
+    font-family: var(--font-family-display);
+  }
 
-.page-shell {
-  position: relative;
-  min-height: 100vh;
-}
+  .page-shell {
+    position: relative;
+    min-height: 100vh;
+  }
 
-.page-shell::before {
-  content: "";
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background:
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgb(152 30 50 / 0.07), transparent 55%),
-    radial-gradient(ellipse 60% 40% at 100% 0%, rgb(152 30 50 / 0.04), transparent 50%),
-    var(--color-page);
-}
+  .page-shell::before {
+    content: "";
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgb(152 30 50 / 0.07), transparent 55%),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgb(152 30 50 / 0.04), transparent 50%),
+      var(--color-page);
+  }
 
-.page-shell::after {
-  content: "";
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  opacity: 0.45;
-  background-image: radial-gradient(rgb(12 10 9 / 0.07) 1px, transparent 1px);
-  background-size: 24px 24px;
-  mask-image: linear-gradient(to bottom, black 0%, black 40%, transparent 100%);
-}
+  .page-shell::after {
+    content: "";
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.45;
+    background-image: radial-gradient(rgb(59 66 71 / 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: linear-gradient(to bottom, black 0%, black 40%, transparent 100%);
+  }
 
-.text-balance {
-  text-wrap: balance;
+  .text-balance {
+    text-wrap: balance;
+  }
 }
