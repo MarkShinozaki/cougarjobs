@@ -10,7 +10,6 @@ export function AccountAvatar({
 }) {
   if (session.image) {
     return (
-      // eslint-disable-next-line @next/next/no-img-element
       <img src={session.image} alt="" className={cn("object-cover", className)} />
     );
   }

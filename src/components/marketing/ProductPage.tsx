@@ -103,7 +103,7 @@ export function ProductPage() {
           </section>
         </Container>
       </main>
-      <Footer links={[{ href: "/signin", label: "Sign in" }]} />
+      <Footer links={[{ href: "/", label: "Explore" }, { href: "/signin", label: "Sign in" }]} />
     </div>
   );
 }

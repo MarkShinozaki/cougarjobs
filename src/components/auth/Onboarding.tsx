@@ -227,7 +227,6 @@ export function Onboarding() {
                 </p>
                 <div className="mt-6 flex flex-col items-center gap-4 sm:flex-row sm:items-center">
                   {image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
                     <img src={image} alt="" className="h-28 w-28 rounded-full object-cover" />
                   ) : (
                     <span className="flex h-28 w-28 items-center justify-center rounded-full bg-crimson text-2xl font-bold text-white">
