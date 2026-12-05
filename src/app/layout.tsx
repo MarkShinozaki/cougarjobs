@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
+import { AuthGate } from "@/components/auth/AuthGate";
+import { SessionProvider } from "@/components/auth/SessionProvider";
 import { themeColors, themeInitScript } from "@/lib/theme";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -58,9 +58,9 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="page-shell min-h-screen antialiased">
-        <Header />
-        {children}
-        <Footer />
+        <SessionProvider>
+          <AuthGate>{children}</AuthGate>
+        </SessionProvider>
       </body>
     </html>
   );

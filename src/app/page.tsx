@@ -29,7 +29,7 @@ export default function Home() {
         <section className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 xl:gap-16">
           <div>
             <Badge variant="crimson" className="mb-6 normal-case tracking-normal">
-              WSU Cougars · No signup required
+              WSU Cougars · Pacific Northwest
             </Badge>
 
             <h1 className="font-display text-balance text-[2.35rem] font-extrabold leading-[1.05] tracking-[-0.04em] text-ink sm:text-5xl lg:text-[3.25rem]">
@@ -55,7 +55,7 @@ export default function Home() {
 
             <p className="mt-8 text-sm text-ink-faint">
               Pacific Northwest focus · WA, OR, and ID ·{" "}
-              <span className="font-medium text-ink-muted">No account required</span>
+              <span className="font-medium text-ink-muted">Sample listings</span>
             </p>
           </div>
 

@@ -2,19 +2,10 @@
 
 import { useEffect, useRef } from "react";
 import { Moon, Sun } from "lucide-react";
-import { THEME_STORAGE_KEY, themeColors } from "@/lib/theme";
+import { applyTheme, THEME_STORAGE_KEY, type ThemeChoice } from "@/lib/theme";
 
-type Theme = "light" | "dark";
-
-function currentTheme(): Theme {
+function currentTheme(): ThemeChoice {
   return document.documentElement.classList.contains("dark") ? "dark" : "light";
-}
-
-function paint(theme: Theme) {
-  document.documentElement.classList.toggle("dark", theme === "dark");
-  document
-    .querySelector('meta[name="theme-color"]')
-    ?.setAttribute("content", themeColors[theme]);
 }
 
 /**
@@ -36,16 +27,20 @@ export function ThemeToggle() {
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     const onChange = (event: MediaQueryListEvent) => {
       if (localStorage.getItem(THEME_STORAGE_KEY)) return;
-      paint(event.matches ? "dark" : "light");
+      applyTheme(event.matches ? "dark" : "light");
       syncPressed();
     };
     media.addEventListener("change", onChange);
-    return () => media.removeEventListener("change", onChange);
+    document.addEventListener("cougarjobs-theme", syncPressed);
+    return () => {
+      media.removeEventListener("change", onChange);
+      document.removeEventListener("cougarjobs-theme", syncPressed);
+    };
   }, []);
 
   function toggle() {
-    const next: Theme = currentTheme() === "dark" ? "light" : "dark";
-    paint(next);
+    const next: ThemeChoice = currentTheme() === "dark" ? "light" : "dark";
+    applyTheme(next);
     try {
       localStorage.setItem(THEME_STORAGE_KEY, next);
     } catch {
