@@ -5,9 +5,11 @@ import { usePathname } from "next/navigation";
 import { LoginScreen } from "@/components/auth/LoginScreen";
 import { Onboarding } from "@/components/auth/Onboarding";
 import { useSession } from "@/components/auth/SessionProvider";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
 import { ProductPage } from "@/components/marketing/ProductPage";
+import { AppShell } from "@/components/shell/AppShell";
+
+/** Pages that need an account. Everything else is open to guests. */
+const membersOnly = ["/profile"];
 
 export function AuthGate({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -17,19 +19,18 @@ export function AuthGate({ children }: { children: ReactNode }) {
     return <div className="min-h-screen" />;
   }
 
-  if (!session) {
-    return pathname === "/signin" ? <LoginScreen /> : <ProductPage />;
+  if (pathname === "/about") {
+    return <ProductPage />;
   }
 
-  if (!session.onboarded) {
+  if (!session && (pathname === "/signin" || membersOnly.includes(pathname))) {
+    return <LoginScreen />;
+  }
+
+  if (session && !session.onboarded) {
     return <Onboarding />;
   }
 
-  return (
-    <>
-      <Header />
-      {children}
-      <Footer />
-    </>
-  );
+  // Guests browse the feed, jobs, and network; actions inside ask them to join.
+  return <AppShell>{children}</AppShell>;
 }

@@ -118,7 +118,7 @@ export function LoginScreen() {
           </p>
         </Card>
       </div>
-      <Footer links={[{ href: "/", label: "About" }]} />
+      <Footer links={[{ href: "/", label: "Home" }, { href: "/about", label: "About" }]} />
     </div>
   );
 }
