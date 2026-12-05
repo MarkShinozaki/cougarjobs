@@ -1,5 +1,6 @@
 @import "tailwindcss";
-@import "tw-animate-css";
+/* Package export is style-only, which Turbopack's CSS resolver does not follow. */
+@import "../../node_modules/tw-animate-css/dist/tw-animate.css";
 
 /* Class-based dark mode: <html class="dark"> (set by the inline script in layout.tsx). */
 @custom-variant dark (&:where(.dark, .dark *));
